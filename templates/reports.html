@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sales & Financial Reports - PharmaCare</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="sidebar">
+    <div class="sidebar-brand">PharmaCare</div>
+    <div class="sidebar-sub">Pharmacy Management</div>
+    <a href="/">Dashboard</a>
+    <a href="/medicines">Medicines</a>
+    <a href="/customers">Customers</a>
+    <a href="/suppliers">Suppliers</a>
+    <a href="/sales">Sales / Billing</a>
+    <a href="/purchase">Purchase</a>
+    <a href="/inventory">Inventory</a>
+    <a href="/reports" class="active">Reports</a>
+    <a href="/profile">Profile</a>
+    <a href="/login" class="logout">Logout</a>
+  </div>
+  <div class="main">
+    <div class="topbar">
+      <h2>Sales & Financial Reports</h2>
+      <div><strong>Administrator</strong> (Ayush Khare)</div>
+    </div>
+    <div class="card">
+      <h3>Complete Sales Report</h3>
+      <table>
+        <tr><th>Sr. No.</th><th>Bill No</th><th>Customer Name</th><th>Medicine</th><th>Qty</th><th>Total Amount</th><th>Date</th></tr>
+        {% for s in sales %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ s.bill_no }}</td>
+          <td>{{ s.customer_name }}</td>
+          <td>{{ s.medicine_name or '-' }}</td>
+          <td>{{ s.qty or '-' }}</td>
+          <td>₹{{ s.amount }}</td>
+          <td>{{ s.date }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+</body>
+</html>

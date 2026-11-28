@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Customers Directory - PharmaCare</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="sidebar">
+    <div class="sidebar-brand">PharmaCare</div>
+    <div class="sidebar-sub">Pharmacy Management</div>
+    <a href="/">Dashboard</a>
+    <a href="/medicines">Medicines</a>
+    <a href="/customers" class="active">Customers</a>
+    <a href="/suppliers">Suppliers</a>
+    <a href="/sales">Sales / Billing</a>
+    <a href="/purchase">Purchase</a>
+    <a href="/inventory">Inventory</a>
+    <a href="/reports">Reports</a>
+    <a href="/profile">Profile</a>
+    <a href="/login" class="logout">Logout</a>
+  </div>
+  <div class="main">
+    <div class="topbar">
+      <h2>Customers Directory</h2>
+      <div><strong>Administrator</strong> (Ayush Khare)</div>
+    </div>
+    <div class="card">
+      <h3>Add New Customer</h3>
+      <form method="POST">
+        <input type="text" name="name" placeholder="Customer Name" required>
+        <input type="text" name="phone" placeholder="Phone Number" required>
+        <input type="text" name="address" placeholder="City / Address" required>
+        <button type="submit">Add Customer</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>Registered Customers</h3>
+      <table>
+        <tr><th>Sr. No.</th><th>Name</th><th>Phone</th><th>Address</th></tr>
+        {% for c in customers %}
+        <tr><td>{{ loop.index }}</td><td>{{ c.name }}</td><td>{{ c.phone }}</td><td>{{ c.address }}</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+</body>
+</html>

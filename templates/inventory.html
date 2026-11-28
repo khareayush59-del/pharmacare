@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Inventory Stock Status - PharmaCare</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="sidebar">
+    <div class="sidebar-brand">PharmaCare</div>
+    <div class="sidebar-sub">Pharmacy Management</div>
+    <a href="/">Dashboard</a>
+    <a href="/medicines">Medicines</a>
+    <a href="/customers">Customers</a>
+    <a href="/suppliers">Suppliers</a>
+    <a href="/sales">Sales / Billing</a>
+    <a href="/purchase">Purchase</a>
+    <a href="/inventory" class="active">Inventory</a>
+    <a href="/reports">Reports</a>
+    <a href="/profile">Profile</a>
+    <a href="/login" class="logout">Logout</a>
+  </div>
+  <div class="main">
+    <div class="topbar">
+      <h2>Inventory Stock Status</h2>
+      <div><strong>Administrator</strong> (Ayush Khare)</div>
+    </div>
+    <div class="card">
+      <h3>Current Medicine Inventory</h3>
+      <table>
+        <tr><th>Sr. No.</th><th>Medicine Name</th><th>Category</th><th>Available Stock</th><th>Status</th></tr>
+        {% for m in meds %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ m.name }}</td>
+          <td>{{ m.category }}</td>
+          <td>{{ m.qty }}</td>
+          <td>{% if m.qty < 10 %}<span style="color:red;">Low Stock</span>{% else %}<span style="color:green;">In Stock</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+</body>
+</html>

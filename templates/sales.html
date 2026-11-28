@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sales / Billing - PharmaCare</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="sidebar">
+    <div class="sidebar-brand">PharmaCare</div>
+    <div class="sidebar-sub">Pharmacy Management</div>
+    <a href="/">Dashboard</a>
+    <a href="/medicines">Medicines</a>
+    <a href="/customers">Customers</a>
+    <a href="/suppliers">Suppliers</a>
+    <a href="/sales" class="active">Sales / Billing</a>
+    <a href="/purchase">Purchase</a>
+    <a href="/inventory">Inventory</a>
+    <a href="/reports">Reports</a>
+    <a href="/profile">Profile</a>
+    <a href="/login" class="logout">Logout</a>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <h2>Sales / Billing</h2>
+      <div><strong>Administrator</strong> (Ayush Khare)</div>
+    </div>
+
+    <div class="card">
+      <h3>Create New Sales Bill</h3>
+      <form method="POST">
+        <input type="text" name="bill_no" placeholder="Bill No (e.g. INV-02)" required>
+        <input type="text" name="customer_name" placeholder="Customer Name" required>
+        <input type="date" name="date" required>
+
+        <div id="rows">
+          <div class="med-row">
+            <select name="medicine_name[]" class="m-sel" onchange="calc()" required>
+              <option value="" data-p="0">Select Medicine</option>
+              {% for m in meds %}
+                <option value="{{ m.name }}" data-p="{{ m.price }}">{{ m.name }} (Stock: {{ m.qty }} | ₹{{ m.price }})</option>
+              {% endfor %}
+            </select>
+            <input type="number" name="qty[]" class="q-inp" min="1" placeholder="Qty" oninput="calc()" required>
+            <button type="button" onclick="addRow()">+</button>
+          </div>
+        </div>
+
+        <input type="number" step="0.01" name="amount" id="amt" placeholder="Bill Amount (₹)" readonly required>
+        <button type="submit" class="btn-green">Generate Bill</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>Recent Sales Bills</h3>
+      <table>
+        <tr><th>Sr. No.</th><th>Bill No</th><th>Customer</th><th>Medicine</th><th>Qty</th><th>Amount</th><th>Date</th></tr>
+        {% for s in sales %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ s.bill_no }}</td>
+          <td>{{ s.customer_name }}</td>
+          <td>{{ s.medicine_name or '-' }}</td>
+          <td>{{ s.qty or '-' }}</td>
+          <td>₹{{ s.amount }}</td>
+          <td>{{ s.date }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+
+  <script>
+    function calc() {
+      let sum = 0;
+      document.querySelectorAll('.med-row').forEach(r => {
+        const sel = r.querySelector('.m-sel');
+        const p = parseFloat(sel.options[sel.selectedIndex]?.dataset.p || 0);
+        const q = parseInt(r.querySelector('.q-inp').value || 0, 10);
+        if (p > 0 && q > 0) sum += p * q;
+      });
+      document.getElementById('amt').value = sum ? sum.toFixed(2) : '';
+    }
+
+    function addRow() {
+      const box = document.getElementById('rows');
+      const div = document.createElement('div');
+      div.className = 'med-row';
+      div.innerHTML = box.querySelector('.med-row').innerHTML.replace('<button type="button" onclick="addRow()">+</button>', '');
+      div.querySelector('.m-sel').selectedIndex = 0;
+      div.querySelector('.q-inp').value = '';
+      box.appendChild(div);
+    }
+  </script>
+</body>
+</html>

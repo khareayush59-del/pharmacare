@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard Overview - PharmaCare</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="sidebar">
+    <div class="sidebar-brand">PharmaCare</div>
+    <div class="sidebar-sub">Pharmacy Management</div>
+    <a href="/" class="active">Dashboard</a>
+    <a href="/medicines">Medicines</a>
+    <a href="/customers">Customers</a>
+    <a href="/suppliers">Suppliers</a>
+    <a href="/sales">Sales / Billing</a>
+    <a href="/purchase">Purchase</a>
+    <a href="/inventory">Inventory</a>
+    <a href="/reports">Reports</a>
+    <a href="/profile">Profile</a>
+    <a href="/login" class="logout">Logout</a>
+  </div>
+  <div class="main">
+    <div class="topbar">
+      <h2>Dashboard Overview</h2>
+      <div><strong>Administrator</strong> (Ayush Khare)</div>
+    </div>
+    <div class="cards-row">
+      <div class="stat-card"><h4>TOTAL MEDICINES</h4><div class="val">{{ med_count }}</div></div>
+      <div class="stat-card"><h4>TOTAL CUSTOMERS</h4><div class="val">{{ cust_count }}</div></div>
+      <div class="stat-card"><h4>TOTAL SUPPLIERS</h4><div class="val">{{ supp_count }}</div></div>
+      <div class="stat-card"><h4>TOTAL SALES</h4><div class="val">₹{{ sales_total }}</div></div>
+    </div>
+
+    <div style="margin-bottom: 25px;">
+      <a href="/medicines" class="btn">+ Add Medicine</a>
+      <a href="/sales" class="btn btn-green">Create Sales Bill</a>
+      <a href="/purchase" class="btn btn-white">Add Stock Purchase</a>
+    </div>
+
+    <div class="card">
+      <h3>Pharmacy Information</h3>
+      <p>PharmaCare Medical Store | Owner: Ayush Khare | B.Tech AIML Mini Project</p>
+    </div>
+  </div>
+</body>
+</html>
