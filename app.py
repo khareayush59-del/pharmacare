@@ -1,3 +1,4 @@
+import os
 from flask import Flask, render_template, request, redirect
 import pymysql
 
@@ -5,7 +6,11 @@ app = Flask(__name__)
 
 def db():
     return pymysql.connect(
-        host='localhost', user='root', password='', database='pharmacy_db',
+        host=os.environ.get('DB_HOST', 'localhost'),
+        port=int(os.environ.get('DB_PORT', 3306)),
+        user=os.environ.get('DB_USER', 'root'),
+        password=os.environ.get('DB_PASSWORD', ''),
+        database=os.environ.get('DB_NAME', 'pharmacy_db'),
         cursorclass=pymysql.cursors.DictCursor
     )
 
